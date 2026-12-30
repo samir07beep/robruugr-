@@ -1,0 +1,145 @@
+﻿
+
+ProcessName     : ApplicationFrameHost
+Id              : 21384
+Path            : C:\Windows\system32\ApplicationFrameHost.exe
+MainWindowTitle : Settings
+
+ProcessName     : brave
+Id              : 15804
+Path            : C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe
+MainWindowTitle : @echo off setlocal set "ROOT=%~dp0" pow… · Venice Agent - Brave
+
+ProcessName     : cmd
+Id              : 4332
+Path            : 
+MainWindowTitle : Administrator: Command Prompt
+
+ProcessName     : cmd
+Id              : 18992
+Path            : C:\Windows\System32\cmd.exe
+MainWindowTitle : x64 Native Tools Command Prompt for VS - fixe_compile.bat
+
+ProcessName     : Code
+Id              : 18816
+Path            : C:\Users\SamirDaton\AppData\Local\Programs\Microsoft VS Code\Code.exe
+MainWindowTitle : fixe_compile.bat - robrunnew - Visual Studio Code
+
+ProcessName     : copilot-runtime
+Id              : 20460
+Path            : c:\Users\SamirDaton\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\node_modules.as
+                  ar.unpacked\@microsoft\copilot-sdk-win32-x64\prebuilds\win32-x64\copilot-runtime.exe
+MainWindowTitle : 
+
+ProcessName     : Discord
+Id              : 2452
+Path            : C:\Users\SamirDaton\AppData\Local\Discord\app-1.0.9275\Discord.exe
+MainWindowTitle : #💬・general | EasyCheats - Discord
+
+ProcessName     : explorer
+Id              : 1016
+Path            : C:\Windows\Explorer.EXE
+MainWindowTitle : 
+
+ProcessName     : msedge
+Id              : 11964
+Path            : C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+MainWindowTitle : Discord | Purchase Discord Nitro - Personal - Microsoft​ Edge
+
+ProcessName     : osk
+Id              : 3580
+Path            : 
+MainWindowTitle : On-Screen Keyboard
+
+ProcessName     : ROB RUN
+Id              : 3388
+Path            : 
+MainWindowTitle : ROB RUN
+
+ProcessName     : RuntimeBroker
+Id              : 10364
+Path            : C:\Windows\System32\RuntimeBroker.exe
+MainWindowTitle : 
+
+ProcessName     : RuntimeBroker
+Id              : 11464
+Path            : C:\Windows\System32\RuntimeBroker.exe
+MainWindowTitle : 
+
+ProcessName     : RuntimeBroker
+Id              : 12432
+Path            : C:\Windows\System32\RuntimeBroker.exe
+MainWindowTitle : 
+
+ProcessName     : RuntimeBroker
+Id              : 13028
+Path            : C:\Windows\System32\RuntimeBroker.exe
+MainWindowTitle : 
+
+ProcessName     : screenrec
+Id              : 19292
+Path            : C:\Users\SamirDaton\AppData\Local\StreamingVideoProvider\ScreenRec_app\screenrec.exe
+MainWindowTitle : screenrec
+
+ProcessName     : steam
+Id              : 16952
+Path            : C:\Program Files (x86)\Steam\steam.exe
+MainWindowTitle : 
+
+ProcessName     : steamservice
+Id              : 17928
+Path            : 
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 12676
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : Steam
+
+ProcessName     : steamwebhelper
+Id              : 14496
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 17756
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 18132
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 18160
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 18308
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : steamwebhelper
+Id              : 18452
+Path            : C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe
+MainWindowTitle : 
+
+ProcessName     : SystemSettings
+Id              : 1632
+Path            : C:\Windows\ImmersiveControlPanel\SystemSettings.exe
+MainWindowTitle : Settings
+
+ProcessName     : Taskmgr
+Id              : 6352
+Path            : 
+MainWindowTitle : Task Manager
+
+ProcessName     : TextInputHost
+Id              : 1452
+Path            : C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe
+MainWindowTitle : Microsoft Text Input Application
+
+
+

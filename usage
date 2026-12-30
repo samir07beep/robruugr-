@@ -1,0 +1,3 @@
+build.bat              incremental Release build -> out\
+build.bat --clean      wipe build dir first
+build.bat --debug      Debug config (slower, asserts on)

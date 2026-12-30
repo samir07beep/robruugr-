@@ -1,0 +1,23 @@
+The enhanced build already attempts to resolve supported UE offsets automatically **every time the cheat starts**, retrying until you spawn. You and your customers should not need to edit `offsets.json` for those fields.
+
+Some things still require analysis of the current game build, especially:
+
+- `GWorld` / `GNames` signatures if you see **“Signatures failed”**
+- Camera-cache internals
+- Bones/skeleton
+- Chams
+- Game-specific roles, loot values and special weapon fields
+
+To collect the current-build information, **open ROB RUN, enter a server and spawn**, then run these commands:
+
+```bat
+cd /d C:\Users\SamirDaton\Downloads\robrunnew\out
+
+dump.exe PlayerState > playerstate.txt
+dump.exe Character > character.txt
+dump.exe --bones > bones.txt
+```
+
+Paste the contents of those three text files here, including any `signatures failed`, `objects=...`, or other errors. Do not edit the values randomly—incorrect offsets are worse than missing offsets.
+
+For **automatic online offset updates for customers**, you will also need a downloadable URL where an updated offsets file can be hosted; the current system resolves locally and does not yet download updates.

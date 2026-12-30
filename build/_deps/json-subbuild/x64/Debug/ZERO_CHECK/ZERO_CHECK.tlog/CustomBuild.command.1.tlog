@@ -1,0 +1,10 @@
+^C:\USERS\SAMIRDATON\DOWNLOADS\ROBRUNNEW\BUILD\_DEPS\JSON-SUBBUILD\CMAKEFILES\FE3C5F282498592C52F8A5BCA77CF97E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/SamirDaton/Downloads/robrunnew/build/_deps/json-subbuild -BC:/Users/SamirDaton/Downloads/robrunnew/build/_deps/json-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/SamirDaton/Downloads/robrunnew/build/_deps/json-subbuild/json-populate.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

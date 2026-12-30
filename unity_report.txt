@@ -1,0 +1,67 @@
+ROB RUN UNITY DIAGNOSTIC 
+ 
+=== ELEVATION === 
+Everyone                                                      Well-known group S-1-1-0                                       Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114                                     Mandatory group, Enabled by default, Enabled group             
+DESKTOP-QQ87GEA\docker-users                                  Alias            S-1-5-21-479467220-2106687320-2589528796-1002 Mandatory group, Enabled by default, Enabled group             
+BUILTIN\Administrators                                        Alias            S-1-5-32-544                                  Mandatory group, Enabled by default, Enabled group, Group owner
+BUILTIN\Users                                                 Alias            S-1-5-32-545                                  Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\INTERACTIVE                                      Well-known group S-1-5-4                                       Mandatory group, Enabled by default, Enabled group             
+CONSOLE LOGON                                                 Well-known group S-1-2-1                                       Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11                                      Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\This Organization                                Well-known group S-1-5-15                                      Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\Local account                                    Well-known group S-1-5-113                                     Mandatory group, Enabled by default, Enabled group             
+LOCAL                                                         Well-known group S-1-2-0                                       Mandatory group, Enabled by default, Enabled group             
+NT AUTHORITY\NTLM Authentication                              Well-known group S-1-5-64-10                                   Mandatory group, Enabled by default, Enabled group             
+Mandatory Label\High Mandatory Level                          Label            S-1-16-12288                                                                                                 
+ 
+=== GAME FOLDER === 
+baselib.dll
+crashpad_handler.exe
+crashpad_wer.dll
+D3D12
+EasyAntiCheat
+fix_eac.bat
+GameAssembly.dll
+install_script.vdf
+Licenses
+ROB RUN.exe
+ROB RUN.exe.local
+ROB RUN_Data
+sentry-native.dll
+start_protected_game.exe
+UnityCrashHandler64.exe
+UnityPlayer.dll
+ 
+=== KEY FILES === 
+C:\Program Files (x86)\Steam\steamapps\common\Rob Run\ROB RUN_Data\il2cpp_data\Metadata\global-metadata.dat
+C:\Program Files (x86)\Steam\steamapps\common\Rob Run\ROB RUN_Data
+C:\Program Files (x86)\Steam\steamapps\common\Rob Run\ROB RUN_Data\il2cpp_data
+ 
+=== PROCESS ACCESS === 
+
+
+Id          : 3388
+ProcessName : ROB RUN
+Path        : 
+
+
+
+ 
+=== VERSIONS AND HASHES === 
+
+
+Name        : ROB RUN.exe
+FileVersion : 6000.3.29.9884414
+SHA256      : 89AB65AB2BF782077184C961663A62F1CB2A8F44BDE0DEEB453BAC0B935025C7
+
+Name        : UnityPlayer.dll
+FileVersion : 6000.3.29.9884414
+SHA256      : 410852B9EFC50A720BBA9B110930E7D1AB9DBB00F35499B4F84E3D1172F093F1
+
+Name        : GameAssembly.dll
+FileVersion : 
+SHA256      : 70CF467457F22A15DFB1A8707E0CE2FA99EB630ECD891DAC6B9335776419249E
+
+
+

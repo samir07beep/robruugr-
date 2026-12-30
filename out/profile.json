@@ -1,0 +1,16 @@
+{
+  "process": "ROB RUN",
+  "menu_key": 45, "hide_key": 119, "aim_key": 6, "trigger_key": 5,
+  "esp": true, "esp_box": true, "esp_box_style": 1, "esp_name": true,
+  "esp_weapon": true, "esp_health": true, "esp_distance_text": true,
+  "esp_tags": true, "esp_arrows": true, "esp_snapline": false,
+  "esp_distance": 250.0, "chams": false,
+  "aim": true, "aim_mode": 0, "aim_priority": 0, "aim_fov": 70.0,
+  "aim_smooth": 6.0, "aim_distance": 120.0, "aim_hitchance": 85.0,
+  "aim_jitter": 0.08, "aim_pause_chance": 0.12, "aim_humanize": true,
+  "aim_visible_only": true, "aim_roles": [0, 1, 1],
+  "trigger": false, "trigger_radius": 18.0, "trigger_delay": 60,
+  "no_recoil": true, "no_spread": true,
+  "radar": false, "loot_esp": false,
+  "bones": [1, 2, 3, 8, 9]
+}

@@ -1,0 +1,10 @@
+^C:\USERS\SAMIRDATON\DOWNLOADS\ROBRUNNEW\BUILD\CMAKEFILES\10D93D404F7DA52AB162401157CBCB10\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/SamirDaton/Downloads/robrunnew -BC:/Users/SamirDaton/Downloads/robrunnew/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/SamirDaton/Downloads/robrunnew/build/robrun.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
