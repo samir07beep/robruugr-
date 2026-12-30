@@ -1,6 +1,7 @@
 // IL2CPP backend for ROB RUN - replaces the UE4 sdk.hpp
 #pragma once
 #include "mem.hpp"
+#include "ga.hpp"
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -105,6 +106,27 @@ inline std::string rstr(uintptr_t p, int max = 96) {
     return std::string(b, strnlen(b, (size_t)n));
 }
 
+inline std::string rep_path() {
+    char p[MAX_PATH]{};
+    GetModuleFileNameA(nullptr, p, MAX_PATH);
+    std::string s(p);
+    size_t k = s.find_last_of("\\/");
+    if (k != std::string::npos) s.resize(k + 1); else s.clear();
+    return s + "unity_report.txt";
+}
+inline void report(const char* k, long long v) {
+    FILE* f = fopen(rep_path().c_str(), "a");
+    if (f) { fprintf(f, "%-22s 0x%llX\n", k, v); fclose(f); }
+}
+inline void report_s(const char* k, const std::string& v) {
+    FILE* f = fopen(rep_path().c_str(), "a");
+    if (f) { fprintf(f, "%-22s %s\n", k, v.c_str()); fclose(f); }
+}
+inline void fail(const std::string& why) {
+    report_s("FAIL", why);
+    status = why;
+}
+
 inline uintptr_t export_of(uintptr_t base, const char* want) {
     IMAGE_DOS_HEADER dos{};
     if (!ReadProcessMemory(mem::g_h, (void*)base, &dos, sizeof(dos), nullptr)) return 0;
@@ -141,6 +163,7 @@ inline void call(uintptr_t fn, uintptr_t a1 = 0, uintptr_t a2 = 0) {
     uint64_t z[3]{}; WriteProcessMemory(mem::g_h, (void*)slot, z, sizeof(z), nullptr);
     HANDLE t = CreateRemoteThread(mem::g_h, nullptr, 0, (LPTHREAD_START_ROUTINE)stub, nullptr, 0, nullptr);
     if (t) { WaitForSingleObject(t, 20000); CloseHandle(t); }
+    else report("last_createremotethread_err", GetLastError());
 }
 inline uintptr_t callp(uintptr_t fn, uintptr_t a1 = 0, uintptr_t a2 = 0) {
     call(fn, a1, a2); uint64_t r = 0;
@@ -228,6 +251,7 @@ inline std::vector<Cls>& classes() {
     size_t n = 0; uintptr_t asms = 0;
     ReadProcessMemory(mem::g_h, (void*)cnt_slot, &n, 8, nullptr);
     ReadProcessMemory(mem::g_h, (void*)(cnt_slot + 8), &asms, 8, nullptr);
+    report("assembly_count", (long long)n);
     if (n > 512) n = 512;
     for (size_t a = 0; a < n; ++a) {
         uintptr_t asm_ = rd(asms + a * 8);
@@ -284,33 +308,42 @@ inline int score(const Cls& c) {
     return s;
 }
 
-inline void report(const char* k, long long v) {
-    FILE* f = fopen("out\\unity_report.txt", "a");
-    if (f) { fprintf(f, "%-22s 0x%llX\n", k, v); fclose(f); }
-}
-inline void report_s(const char* k, const std::string& v) {
-    FILE* f = fopen("out\\unity_report.txt", "a");
-    if (f) { fprintf(f, "%-22s %s\n", k, v.c_str()); fclose(f); }
-}
-
 inline bool resolve() {
     if (ready) return true;
+    report_s("---", "resolve start");
+    if (!mem::ensure_write()) { fail("no write access - run as admin"); return false; }
     H = mem::g_h;
-    if (!H) { status = "no process handle"; return false; }
+    report("pid", (long long)mem::g_pid);
+    if (!H) { fail("no process handle"); return false; }
 
+    report_s("exe", proc_exe(H));
+    report_s("step", "locating gameassembly");
+    GA = find_ga();
+    if (GA) report_s("ga_via", "peb/scan");
     HMODULE mods[2048]; DWORD need = 0;
-    if (!EnumProcessModules(H, mods, sizeof(mods), &need)) { status = "module enum failed"; return false; }
+    if (!EnumProcessModules(H, mods, sizeof(mods), &need)) { report_s("warn", "EnumProcessModules failed"); need = 0; }
     for (DWORD i = 0; i < need / sizeof(HMODULE); ++i) {
         wchar_t p[MAX_PATH]{};
         if (!GetModuleFileNameExW(H, mods[i], p, MAX_PATH)) continue;
         if (wcsstr(p, L"GameAssembly.dll")) { GA = (uintptr_t)mods[i]; break; }
     }
-    if (!GA) { status = "GameAssembly.dll not loaded"; return false; }
+    if (!GA) {
+        HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, mem::g_pid);
+        if (s != INVALID_HANDLE_VALUE) {
+            MODULEENTRY32W me{ sizeof(me) };
+            for (BOOL ok = Module32FirstW(s, &me); ok; ok = Module32NextW(s, &me))
+                if (wcsstr(me.szModule, L"GameAssembly")) { GA = (uintptr_t)me.modBaseAddr; break; }
+            CloseHandle(s);
+        }
+    }
+    if (!GA) { fail("GameAssembly.dll not found in process"); return false; }
+    report("gameassembly", (long long)GA);
 
     stub = (uintptr_t)VirtualAllocEx(H, nullptr, 0x1000, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
     slot = (uintptr_t)VirtualAllocEx(H, nullptr, 0x1000, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     page = (uintptr_t)VirtualAllocEx(H, nullptr, 0x80000, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-    if (!stub || !slot || !page) { status = "VirtualAllocEx failed"; return false; }
+    report("stub", (long long)stub); report("slot", (long long)slot); report("page", (long long)page);
+    if (!stub || !slot || !page) { fail("VirtualAllocEx failed err " + std::to_string(GetLastError())); return false; }
     uint8_t r = 0xC3; WriteProcessMemory(H, (void*)stub, &r, 1, nullptr); retn = stub;
     entarr = page + 0x1000;
 
@@ -324,25 +357,30 @@ inline bool resolve() {
     f_clsgettype = export_of(GA, "il2cpp_class_get_type");
     f_clsmeth = export_of(GA, "il2cpp_class_get_method_from_name");
     f_attach = export_of(GA, "il2cpp_thread_attach");
+    report("exp_domget", (long long)f_domget); report("exp_findtype", (long long)f_clsmeth);
     if (!f_domget || !f_domasm || !f_asmgimg || !f_imgcnt || !f_imgcls || !f_clsmeth) {
-        status = "il2cpp exports missing"; return false;
+        fail("il2cpp exports missing"); return false;
     }
 
-    dom = callp(f_domget);
-    if (!dom) { status = "no il2cpp domain"; return false; }
+    dom = 0;
+    for (int i = 0; i < 60 && !dom; ++i) { dom = callp(f_domget); if (!dom) Sleep(250); }
+    report("domain", (long long)dom);
+    if (!dom) { fail("no il2cpp domain - remote calls blocked or game still loading"); return false; }
     call(f_attach ? f_attach : retn, dom);
 
-    if (!detect_layout()) { status = "FieldInfo layout unknown"; return false; }
+    if (!detect_layout()) { fail("FieldInfo layout unknown"); return false; }
 
     auto& cs = classes();
     report("classes", (long long)cs.size());
+    if (cs.empty()) { fail("class enumeration returned 0"); return false; }
 
     Cls* best = nullptr; int bs = 0;
     for (auto& c : cs) { int s = score(c); if (s > bs) { bs = s; best = &c; } }
-    if (!best || bs < 10) { status = "entity class not found"; return false; }
+    if (!best) { fail("no MonoBehaviour classes"); return false; }
+    report("best_score", bs);
+    report_s("best_class", best->ns + "." + best->name);
+    if (bs < 10) { fail("entity score too low"); return false; }
     ent_class = best->ptr;
-    report_s("entity_class", best->ns + "." + best->name);
-    report("entity_score", bs);
     report("entity_size", (long long)best->size);
 
     uintptr_t obj_k = 0, transform_k = 0, comp_k = 0, camera_k = 0;
@@ -353,7 +391,7 @@ inline bool resolve() {
         else if (c.name == "Component") comp_k = c.ptr;
         else if (c.name == "Camera") camera_k = c.ptr;
     }
-    if (!obj_k || !transform_k || !camera_k || !comp_k) { status = "Unity core types missing"; return false; }
+    if (!obj_k || !transform_k || !camera_k || !comp_k) { fail("Unity core types missing"); return false; }
 
     f_findtype = meth(obj_k, "FindObjectsOfType", 1);
     m_gettransform = meth(comp_k, "get_transform", 0);
@@ -362,8 +400,10 @@ inline bool resolve() {
     m_seteuler = meth(transform_k, "set_eulerAngles", 1);
     m_camgetmain = meth(camera_k, "get_main", 0);
     m_getfov = meth(camera_k, "get_fieldOfView", 0);
+    report("m_findtype", (long long)f_findtype); report("m_getpos", (long long)m_getposition);
+    report("m_main", (long long)m_camgetmain);
     if (!f_findtype || !m_gettransform || !m_getposition || !m_camgetmain) {
-        status = "core method pointers missing"; return false;
+        fail("core method pointers missing"); return false;
     }
 
     for (auto& x : fields_of(transform_k))
