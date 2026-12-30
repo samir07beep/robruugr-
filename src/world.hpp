@@ -120,7 +120,7 @@ inline void update_world() {
             if (!root) continue;
             Loot l{}; l.actor = a; l.cls = cls; l.label = cls;
             l.pos = mem::read<FVector>(root + O.USceneComponent_Location);
-            l.distance = len(sub(l.pos, cam.Loc)) / 100.f;
+            l.distance = len(sub(l.pos, cam.Loc)) / unity::SCALE;
             l.value = O.ALoot_Value ? at<float>(b, O.ALoot_Value) : 0.f;
             l.category = is_class(cls, { "Cash", "Charger" }) ? 1
                        : is_class(cls, { "Weapon", "Ammo", "Armor" }) ? 2
@@ -134,7 +134,7 @@ inline void update_world() {
             if (!root) continue;
             Camera c{}; c.actor = a;
             c.pos = mem::read<FVector>(root + O.USceneComponent_Location);
-            c.distance = len(sub(c.pos, cam.Loc)) / 100.f;
+            c.distance = len(sub(c.pos, cam.Loc)) / unity::SCALE;
             c.yaw = O.ASecurityCamera_Yaw ? at<float>(b, O.ASecurityCamera_Yaw) : 0.f;
             c.fov = O.ASecurityCamera_FOV ? at<float>(b, O.ASecurityCamera_FOV) : 60.f;
             cams.push_back(c);
@@ -146,8 +146,8 @@ inline void update_world() {
             if (!root) continue;
             Vehicle v{}; v.actor = a; v.cls = cls; v.name = obj_name(a);
             v.pos = mem::read<FVector>(root + O.USceneComponent_Location);
-            v.distance = len(sub(v.pos, cam.Loc)) / 100.f;
-            v.speed = len(mem::read<FVector>(root + O.USceneComponent_Velocity)) / 100.f;
+            v.distance = len(sub(v.pos, cam.Loc)) / unity::SCALE;
+            v.speed = len(mem::read<FVector>(root + O.USceneComponent_Velocity)) / unity::SCALE;
             veh.push_back(v);
             continue;
         }
@@ -157,7 +157,7 @@ inline void update_world() {
             if (!root) continue;
             Base bb{}; bb.actor = a;
             bb.pos = mem::read<FVector>(root + O.USceneComponent_Location);
-            bb.distance = len(sub(bb.pos, cam.Loc)) / 100.f;
+            bb.distance = len(sub(bb.pos, cam.Loc)) / unity::SCALE;
             bb.raid_state = O.AHomestead_RaidState ? at<int>(b, O.AHomestead_RaidState) : 0;
             bases.push_back(bb);
             continue;
@@ -182,10 +182,10 @@ inline void update_world() {
 
         Entity e{};
         e.actor = a; e.cls = cls;
-        e.pos = mem::read<FVector>(root + O.USceneComponent_Location);
+        e.pos = unity::world_pos(e.actor);
         e.vel = mem::read<FVector>(root + O.USceneComponent_Velocity);
-        e.head = { e.pos.X, e.pos.Y, e.pos.Z + 68.f };
-        e.distance = len(sub(e.pos, cam.Loc)) / 100.f;
+        e.head = { e.pos.X, e.pos.Y, e.pos.Z + 1.7f };
+        e.distance = len(sub(e.pos, cam.Loc)) / unity::SCALE;
         e.is_local = (a == me);
         e.visible = O.AActor_RecentlyRendered ? (at<uint8_t>(b, O.AActor_RecentlyRendered) & 1) != 0 : true;
         e.health = O.ACharacter_Health ? at<float>(b, O.ACharacter_Health) : 100.f;
